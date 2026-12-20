@@ -59,7 +59,7 @@ export function Nav() {
       </a>
       <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
         <div className="container nav-inner">
-          <a className="brand" href="#top" aria-label="Shotcut 中文站，回到页面顶部">
+          <a className="brand" href="#top" aria-label="Shotcut，回到页面顶部">
             <LogoMark size={34} />
             <Wordmark className="brand-word" />
           </a>

@@ -1,5 +1,5 @@
 export const SITE = {
-  name: "Shotcut 中文站",
+  name: "Shotcut",
   version: "26.11.15",
   releaseTag: "v26.11.15",
   releaseDate: "2026-11-16",

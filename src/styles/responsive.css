@@ -740,10 +740,6 @@
 }
 
 @media (max-width: 420px) {
-  .wordmark-zh {
-    display: none;
-  }
-
   .nav-cta {
     padding: 0 13px;
   }

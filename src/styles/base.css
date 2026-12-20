@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Shotcut 中文站 · 基础样式
+   Shotcut · 基础样式
    ========================================================================== */
 
 :root {
@@ -283,21 +283,6 @@ main {
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.01em;
-}
-
-.wordmark-zh {
-  position: relative;
-  top: -2px;
-  padding: 3px 5px 2px;
-  border: 1px solid rgba(244, 247, 240, 0.22);
-  border-radius: 4px;
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.08em;
 }
 
 .desktop-nav {

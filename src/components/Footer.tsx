@@ -16,7 +16,7 @@ const FOOTER_COLUMNS = [
   {
     title: "参与",
     links: [
-      { label: "GitHub 仓库", href: SITE.repo, external: true },
+      { label: "GitHub 源码", href: SITE.repo, external: true },
       { label: "问题反馈", href: `${SITE.repo}/issues`, external: true },
       { label: "更新日志", href: `${SITE.repo}/releases`, external: true },
       { label: "Transifex 翻译", href: SITE.transifex, external: true },
@@ -41,11 +41,7 @@ export function Footer() {
       <div className="container">
         <div className="footer-top">
           <div className="footer-brand">
-            <a
-              className="brand brand--footer"
-              href="#top"
-              aria-label="Shotcut，回到页面顶部"
-            >
+            <a className="brand brand--footer" href="#top" aria-label="Shotcut，回到页面顶部">
               <LogoMark size={38} />
               <Wordmark className="brand-word" />
             </a>
@@ -99,9 +95,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>
-            本站是非官方页面，与 Meltytech, LLC 无隶属关系。Shotcut 名称与标识归其权利人所有。
-          </p>
+          <p>本站是非官方页面，与 Meltytech, LLC 无隶属关系。Shotcut 名称与标识归其权利人所有。</p>
           <p>界面截图来自 Shotcut 官方项目。Shotcut 采用 GPLv3 开源许可。</p>
           <a className="footer-top-link" href="#top">
             回到顶部

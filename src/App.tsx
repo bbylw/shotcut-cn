@@ -32,20 +32,26 @@ export default function App() {
 
   // Keep the hero timeline playhead in step with the section in view.
   useEffect(() => {
+    const hero = document.getElementById("top");
     const workbench = document.getElementById("workbench");
     const download = document.getElementById("download");
-    if (!workbench || !download || !("IntersectionObserver" in window)) return;
+    if (!hero || !workbench || !download || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          setActiveClip(entry.target.id === "download" ? "download" : stepRef.current);
+          if (entry.target.id === "top") {
+            setActiveClip(null);
+          } else {
+            setActiveClip(entry.target.id === "download" ? "download" : stepRef.current);
+          }
         });
       },
       { rootMargin: "-38% 0px -48% 0px", threshold: 0 },
     );
 
+    observer.observe(hero);
     observer.observe(workbench);
     observer.observe(download);
     return () => observer.disconnect();

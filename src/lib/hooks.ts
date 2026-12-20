@@ -48,10 +48,14 @@ export function useScrollProgress() {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(onScroll) : null;
+    resizeObserver?.observe(document.body);
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      resizeObserver?.disconnect();
     };
   }, []);
 

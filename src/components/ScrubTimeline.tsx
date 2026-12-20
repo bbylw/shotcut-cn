@@ -3,6 +3,7 @@ import { Pause, Play } from "lucide-react";
 
 interface ClipBlock {
   name: string;
+  short?: string;
   start: number;
   span: number;
   tone: "teal" | "lime" | "blue" | "green" | "coral" | "slate" | "amber";
@@ -13,17 +14,17 @@ const TRACKS: { id: string; kind: "video" | "audio"; clips: ClipBlock[] }[] = [
     id: "V2",
     kind: "video",
     clips: [
-      { name: "片头标题", start: 7, span: 20, tone: "lime" },
-      { name: "转场", start: 37, span: 8, tone: "coral" },
+      { name: "片头", start: 7, span: 20, tone: "lime" },
+      { name: "转场", short: "转", start: 37, span: 9, tone: "coral" },
     ],
   },
   {
     id: "V1",
     kind: "video",
     clips: [
-      { name: "城市漫游_A001", start: 0, span: 36, tone: "teal" },
-      { name: "采访_B012", start: 36, span: 33, tone: "blue" },
-      { name: "空镜_C007", start: 69, span: 31, tone: "teal" },
+      { name: "城市漫游_A001", short: "城市漫游", start: 0, span: 36, tone: "teal" },
+      { name: "采访_B012", short: "采访", start: 36, span: 33, tone: "blue" },
+      { name: "空镜_C007", short: "空镜", start: 69, span: 31, tone: "teal" },
     ],
   },
   {
@@ -35,8 +36,8 @@ const TRACKS: { id: string; kind: "video" | "audio"; clips: ClipBlock[] }[] = [
     id: "A2",
     kind: "audio",
     clips: [
-      { name: "采访收音.wav", start: 0, span: 32, tone: "slate" },
-      { name: "采访收音.wav", start: 36, span: 36, tone: "slate" },
+      { name: "采访收音.wav", short: "收音", start: 0, span: 32, tone: "slate" },
+      { name: "采访收音.wav", short: "收音", start: 36, span: 36, tone: "slate" },
     ],
   },
 ];
@@ -136,11 +137,14 @@ export function ScrubTimeline({ variant = "compact" }: ScrubTimelineProps) {
               {track.clips.map((clip) => (
                 <span
                   key={`${track.id}-${clip.start}`}
-                  className={`scrub-clip scrub-clip--${clip.tone}`}
+                  className={`scrub-clip scrub-clip--${clip.tone}${clip.short ? " scrub-clip--short" : ""}`}
                   style={{ left: `${clip.start}%`, width: `${clip.span}%` }}
                 >
                   <span className="scrub-clip-grip" aria-hidden="true" />
-                  <span className="scrub-clip-name">{clip.name}</span>
+                  <span className="scrub-clip-name">
+                    <span className="scrub-clip-full">{clip.name}</span>
+                    {clip.short && <span className="scrub-clip-short">{clip.short}</span>}
+                  </span>
                 </span>
               ))}
             </div>

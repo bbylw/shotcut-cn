@@ -31,5 +31,3 @@ export function WindowsIcon({ size = 20, ...props }: SVGProps<SVGSVGElement> & {
     </svg>
   );
 }
-
-

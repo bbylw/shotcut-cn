@@ -72,7 +72,5 @@ export function LogoMark({ size = 36, className }: LogoProps) {
 }
 
 export function Wordmark({ className }: { className?: string }) {
-  return (
-    <span className={className}>shotcut</span>
-  );
+  return <span className={className}>shotcut</span>;
 }

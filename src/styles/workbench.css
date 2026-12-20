@@ -93,7 +93,7 @@
 
 .wb-tab-no {
   padding-top: 12px;
-  color: rgba(244, 247, 240, 0.36);
+  color: rgba(244, 247, 240, 0.56);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
@@ -126,7 +126,7 @@
 
 .wb-tab-summary {
   margin-top: 8px;
-  color: rgba(244, 247, 240, 0.5);
+  color: rgba(244, 247, 240, 0.64);
   font-size: 14px;
   line-height: 1.65;
   word-break: keep-all;
@@ -214,7 +214,7 @@
   padding: 0 16px;
   border-bottom: 1px solid rgba(244, 247, 240, 0.08);
   background: #121a20;
-  color: rgba(244, 247, 240, 0.55);
+  color: rgba(244, 247, 240, 0.68);
   font-family: var(--font-mono);
   font-size: 11px;
 }
@@ -230,12 +230,16 @@
   white-space: nowrap;
 }
 
+.wb-window-ext {
+  color: rgba(244, 247, 240, 0.58);
+}
+
 .wb-demo-tag {
   flex-shrink: 0;
   padding: 3px 8px;
   border: 1px solid rgba(244, 247, 240, 0.14);
   border-radius: 5px;
-  color: rgba(244, 247, 240, 0.5);
+  color: rgba(244, 247, 240, 0.68);
   font-family: var(--font-body);
   font-size: 11px;
   line-height: 1.4;
@@ -277,7 +281,7 @@
 
 .wb-caption-tc {
   padding-top: 4px;
-  color: rgba(244, 247, 240, 0.38);
+  color: rgba(244, 247, 240, 0.6);
   font-family: var(--font-mono);
   font-size: 11px;
   white-space: nowrap;
@@ -315,10 +319,20 @@
   padding: 5px 10px;
   border: 1px solid rgba(244, 247, 240, 0.12);
   border-radius: 6px;
-  color: rgba(244, 247, 240, 0.6);
+  color: rgba(244, 247, 240, 0.72);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.4;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.edit-tool:hover {
+  border-color: rgba(244, 247, 240, 0.3);
+  background: rgba(244, 247, 240, 0.04);
+  color: rgba(244, 247, 240, 0.9);
 }
 
 .edit-tool.is-on {
@@ -330,7 +344,7 @@
 
 .edit-tool-note {
   margin-left: auto;
-  color: rgba(244, 247, 240, 0.36);
+  color: rgba(244, 247, 240, 0.58);
   font-family: var(--font-mono);
   font-size: 10.5px;
   white-space: nowrap;
@@ -518,7 +532,7 @@
 }
 
 .wheel small {
-  color: rgba(244, 247, 240, 0.58);
+  color: rgba(244, 247, 240, 0.7);
   font-size: 11px;
   line-height: 1.3;
 }
@@ -538,7 +552,7 @@
 }
 
 .grade-lut-head small {
-  color: rgba(244, 247, 240, 0.42);
+  color: rgba(244, 247, 240, 0.6);
   font-family: var(--font-mono);
   font-size: 10px;
   white-space: nowrap;
@@ -653,14 +667,14 @@
 }
 
 .export-preset-body em {
-  color: rgba(244, 247, 240, 0.45);
+  color: rgba(244, 247, 240, 0.6);
   font-style: normal;
   font-weight: 400;
 }
 
 .export-preset-body small {
   overflow: hidden;
-  color: rgba(244, 247, 240, 0.5);
+  color: rgba(244, 247, 240, 0.64);
   font-size: 11.5px;
   line-height: 1.5;
   text-overflow: ellipsis;
@@ -709,7 +723,7 @@
 }
 
 .export-row span {
-  color: rgba(244, 247, 240, 0.42);
+  color: rgba(244, 247, 240, 0.6);
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.03em;
@@ -768,15 +782,22 @@
   height: 48px;
 }
 
-.export-start:disabled {
+.export-start:disabled,
+.export-start[aria-disabled="true"] {
   opacity: 0.72;
   cursor: progress;
   transform: none;
   box-shadow: none;
 }
 
+.export-start[aria-disabled="true"]:hover {
+  background: var(--lime);
+  box-shadow: none;
+  transform: none;
+}
+
 .export-note {
-  color: rgba(244, 247, 240, 0.4);
+  color: rgba(244, 247, 240, 0.6);
   font-size: 11.5px;
   line-height: 1.6;
 }

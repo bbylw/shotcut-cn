@@ -13,17 +13,29 @@ const WINDOW_TITLES: Record<StepId, string> = {
 
 /* ------------------------------- 剪辑 ------------------------------- */
 
+const EDIT_TOOLS = ["分割", "波纹删除", "插入", "覆盖", "三点编辑"] as const;
+
 function EditDemo() {
+  const [tool, setTool] = useState<(typeof EDIT_TOOLS)[number]>(EDIT_TOOLS[0]);
+
   return (
     <div className="edit-demo">
-      <div className="edit-tools" aria-hidden="true">
-        <span className="edit-tool is-on">
-          <Scissors size={13} strokeWidth={2.4} /> 分割
-        </span>
-        <span className="edit-tool">波纹删除</span>
-        <span className="edit-tool">插入</span>
-        <span className="edit-tool">覆盖</span>
-        <span className="edit-tool">三点编辑</span>
+      <div className="edit-tools" role="toolbar" aria-label="剪辑工具">
+        {EDIT_TOOLS.map((label) => {
+          const active = tool === label;
+          return (
+            <button
+              key={label}
+              type="button"
+              className={`edit-tool${active ? " is-on" : ""}`}
+              aria-pressed={active}
+              onClick={() => setTool(label)}
+            >
+              {label === "分割" && <Scissors size={13} strokeWidth={2.4} aria-hidden="true" />}
+              {label}
+            </button>
+          );
+        })}
         <span className="edit-tool-note">25 fps · 4 条轨道</span>
       </div>
       <ScrubTimeline variant="full" />
@@ -338,7 +350,7 @@ function ExportDemo() {
   return (
     <div className="export-demo">
       <div className="export-presets" role="radiogroup" aria-label="导出预设">
-        {EXPORT_PRESETS.map((item) => {
+        {EXPORT_PRESETS.map((item, index) => {
           const selected = item.id === preset.id;
           return (
             <button
@@ -350,13 +362,21 @@ function ExportDemo() {
               className={`export-preset${selected ? " is-selected" : ""}`}
               onClick={() => choosePreset(item.id)}
               onKeyDown={(event) => {
-                if (!["ArrowDown", "ArrowUp", "ArrowRight", "ArrowLeft"].includes(event.key))
+                if (running) return;
+                let nextIndex: number;
+                if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+                  nextIndex = (index + 1) % EXPORT_PRESETS.length;
+                } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+                  nextIndex = (index - 1 + EXPORT_PRESETS.length) % EXPORT_PRESETS.length;
+                } else if (event.key === "Home") {
+                  nextIndex = 0;
+                } else if (event.key === "End") {
+                  nextIndex = EXPORT_PRESETS.length - 1;
+                } else {
                   return;
+                }
                 event.preventDefault();
-                const current = EXPORT_PRESETS.findIndex((entry) => entry.id === preset.id);
-                const delta = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
-                const next =
-                  EXPORT_PRESETS[(current + delta + EXPORT_PRESETS.length) % EXPORT_PRESETS.length];
+                const next = EXPORT_PRESETS[nextIndex];
                 choosePreset(next.id);
                 document.getElementById(`preset-${next.id}`)?.focus();
               }}
@@ -387,13 +407,15 @@ function ExportDemo() {
             <span>编码设置</span>
             <strong>{preset.codec}</strong>
           </div>
-          <div className="export-progress">
+          <div className="export-progress" aria-busy={running}>
             <div className="export-progress-head">
-              <span className={phase === "done" ? "is-done" : undefined}>
+              <span className={phase === "done" ? "is-done" : undefined} aria-live="polite">
                 {phase === "done" && <Check size={14} strokeWidth={2.8} aria-hidden="true" />}
                 {status}
               </span>
-              <span className="export-percent">{Math.round(progress)}%</span>
+              <span className="export-percent" aria-hidden="true">
+                {Math.round(progress)}%
+              </span>
             </div>
             <div
               className="export-bar"
@@ -412,7 +434,7 @@ function ExportDemo() {
           type="button"
           className="btn btn-lime export-start"
           onClick={startExport}
-          disabled={running}
+          aria-disabled={running}
         >
           {phase === "done" ? (
             <RotateCcw size={17} strokeWidth={2.3} aria-hidden="true" />
@@ -436,6 +458,17 @@ interface WorkbenchProps {
 
 export function Workbench({ step, onStepChange }: WorkbenchProps) {
   const active = WORKFLOW_STEPS.find((item) => item.id === step) ?? WORKFLOW_STEPS[0];
+  const [verticalTabs, setVerticalTabs] = useState(
+    () => typeof window === "undefined" || window.matchMedia("(min-width: 901px)").matches,
+  );
+
+  useEffect(() => {
+    const query = window.matchMedia("(min-width: 901px)");
+    const onChange = () => setVerticalTabs(query.matches);
+    onChange();
+    query.addEventListener("change", onChange);
+    return () => query.removeEventListener("change", onChange);
+  }, []);
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex = index;
@@ -481,7 +514,7 @@ export function Workbench({ step, onStepChange }: WorkbenchProps) {
             <p>
               剪辑、调色、混音、导出，四个空间装在同一个窗口里。不用在软件之间来回导文件，思路也不会被打断。
             </p>
-            <p className="workbench-tip">切换左侧步骤，每个演示都可以亲手试一下。</p>
+            <p className="workbench-tip">切换步骤，每个演示都可以亲手试一下。</p>
           </div>
         </header>
 
@@ -490,7 +523,7 @@ export function Workbench({ step, onStepChange }: WorkbenchProps) {
             className="wb-tabs"
             role="tablist"
             aria-label="Shotcut 工作步骤"
-            aria-orientation="vertical"
+            aria-orientation={verticalTabs ? "vertical" : "horizontal"}
           >
             {WORKFLOW_STEPS.map((item, index) => {
               const selected = item.id === step;
@@ -534,7 +567,10 @@ export function Workbench({ step, onStepChange }: WorkbenchProps) {
                   <i />
                   <i />
                 </span>
-                <span className="wb-window-title">{WINDOW_TITLES[step]}</span>
+                <span className="wb-window-title">
+                  {WINDOW_TITLES[step].replace(".mlt", "")}
+                  <span className="wb-window-ext">.mlt</span>
+                </span>
                 <span className="wb-demo-tag">界面示意</span>
               </div>
 

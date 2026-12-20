@@ -88,7 +88,7 @@
 
 .demo-hint {
   margin-top: 10px;
-  color: rgba(244, 247, 240, 0.45);
+  color: rgba(244, 247, 240, 0.64);
   font-size: 12px;
   text-align: right;
 }
@@ -118,15 +118,15 @@
 
 .format-graphic {
   position: absolute;
-  right: 18px;
-  bottom: 44px;
+  right: 22px;
+  bottom: 78px;
   z-index: 1;
   display: flex;
   align-items: baseline;
   gap: 4px;
   color: transparent;
   font-family: var(--font-display);
-  font-size: clamp(92px, 10vw, 136px);
+  font-size: clamp(94px, 9.2vw, 124px);
   font-style: italic;
   font-weight: 400;
   line-height: 0.8;
@@ -254,7 +254,7 @@
   --focus: var(--white);
   grid-column: span 4;
   min-height: 390px;
-  background: linear-gradient(160deg, #14798a 0%, #0d4f5c 100%);
+  background: linear-gradient(160deg, #116d7e 0%, #0d4f5c 100%);
   color: var(--white);
 }
 
@@ -262,8 +262,12 @@
   font-size: clamp(30px, 2.8vw, 42px);
 }
 
+.b-audio .card-kicker {
+  opacity: 0.9;
+}
+
 .b-audio .card-text {
-  opacity: 0.84;
+  opacity: 0.96;
 }
 
 .eq {
@@ -299,7 +303,7 @@
   display: flex;
   justify-content: space-between;
   margin-top: 9px;
-  color: rgba(244, 247, 240, 0.55);
+  color: rgba(244, 247, 240, 0.82);
   font-family: var(--font-mono);
   font-size: 10px;
   line-height: 1;
@@ -390,6 +394,7 @@
   --scrub-line: rgba(244, 247, 240, 0.1);
   --lane-h: 26px;
   --lane-gap: 5px;
+  container-type: inline-size;
   overflow: hidden;
   border: 1px solid var(--scrub-line);
   border-radius: 12px;
@@ -450,7 +455,7 @@
 }
 
 .scrub-name span {
-  color: rgba(244, 247, 240, 0.36);
+  color: rgba(244, 247, 240, 0.58);
 }
 
 .scrub-tc {
@@ -513,7 +518,7 @@
   align-items: flex-start;
   justify-content: space-between;
   height: 16px;
-  color: rgba(244, 247, 240, 0.38);
+  color: rgba(244, 247, 240, 0.58);
   font-family: var(--font-mono);
   font-size: 9.5px;
   line-height: 1;
@@ -560,9 +565,13 @@
 .scrub-clip-name {
   position: relative;
   z-index: 1;
-  padding: 0 7px 0 10px;
+  padding: 0 5px 0 8px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.scrub-clip-short {
+  display: none;
 }
 
 .scrub-clip--teal {
@@ -649,4 +658,28 @@
   border-radius: 4px;
   outline: 2px solid var(--lime);
   outline-offset: 6px;
+}
+
+/* 窄时间线：使用短标签，避免低宽度下出现截断省略号 */
+@container (max-width: 460px) {
+  .scrub-clip,
+  .scrub--full .scrub-clip {
+    font-size: 10.5px;
+  }
+
+  .scrub-clip-name {
+    padding: 0 3px 0 6px;
+  }
+
+  .scrub-clip--short .scrub-clip-name {
+    padding: 0 1px 0 4px;
+  }
+
+  .scrub-clip--short .scrub-clip-full {
+    display: none;
+  }
+
+  .scrub-clip--short .scrub-clip-short {
+    display: inline;
+  }
 }

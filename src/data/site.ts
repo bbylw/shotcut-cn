@@ -125,7 +125,7 @@ export const SPEC_ROWS: SpecRow[] = [
   },
   {
     label: "字幕",
-    value: "原生的",
+    value: "原生字幕",
     detail: "导入 SRT、VTT、ASS 与 SSA，在时间线上编辑、预览，再烧录进画面或单独导出。",
   },
   {

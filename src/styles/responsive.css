@@ -246,6 +246,18 @@
     font-size: 26px;
   }
 
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-cta {
+    height: 44px;
+  }
+
   .nav-gh {
     display: none;
   }
@@ -403,9 +415,9 @@
   }
 
   .format-graphic {
-    right: 8px;
-    bottom: 40px;
-    font-size: clamp(88px, 23vw, 120px);
+    right: 14px;
+    bottom: 96px;
+    font-size: clamp(64px, 18vw, 92px);
   }
 
   .b-filters,
@@ -456,11 +468,6 @@
 
   .scrub-name {
     max-width: 120px;
-  }
-
-  .scrub--full .scrub-clip-name {
-    font-size: 11px;
-    padding-right: 4px;
   }
 
   .wb-tab:not(.is-active) .wb-tab-summary {
@@ -685,6 +692,28 @@
   .footer-top {
     padding-bottom: 36px;
   }
+
+  .footer-col ul {
+    gap: 2px;
+  }
+
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  .footer-social a {
+    min-height: 36px;
+  }
+
+  .faq-help-links {
+    gap: 6px 22px;
+  }
+
+  .faq-help-links a {
+    padding-block: 8px 5px;
+  }
 }
 
 @media (max-width: 560px) {
@@ -760,6 +789,10 @@
     font-size: 11.5px;
   }
 
+  .wb-window-ext {
+    display: none;
+  }
+
   .dl-tab {
     font-size: 12.5px;
   }
@@ -789,6 +822,14 @@
 }
 
 @media (max-width: 360px) {
+  .scrub-name {
+    display: none;
+  }
+
+  .format-graphic {
+    bottom: 104px;
+  }
+
   .b-filters-head {
     gap: 8px;
   }

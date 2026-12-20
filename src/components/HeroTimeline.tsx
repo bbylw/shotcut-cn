@@ -41,7 +41,7 @@ export function HeroTimeline({ active, onSelect }: HeroTimelineProps) {
   const timecode = activeClip?.tc ?? "00:00:00";
 
   return (
-    <section className="hero-timeline" aria-label="时间线章节导航">
+    <nav className="hero-timeline" aria-label="时间线章节导航">
       <div className="container">
         <div className="ht-head">
           <p className="ht-hint">
@@ -104,6 +104,6 @@ export function HeroTimeline({ active, onSelect }: HeroTimelineProps) {
           </div>
         </div>
       </div>
-    </section>
+    </nav>
   );
 }

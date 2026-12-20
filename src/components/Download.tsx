@@ -9,9 +9,14 @@ function detectPlatform(): PlatformId {
   const nav = navigator as Navigator & { userAgentData?: { platform?: string } };
   const source =
     `${nav.userAgentData?.platform ?? ""} ${nav.platform ?? ""} ${nav.userAgent ?? ""}`.toLowerCase();
+  const isMobile =
+    /android|iphone|ipad|ipod|mobile/.test(source) ||
+    (/macintosh/.test(source) && (nav.maxTouchPoints ?? 0) > 1);
 
-  if (/mac|iphone|ipad|ipod/.test(source)) return "macos";
-  if (/linux|x11/.test(source) && !/android/.test(source)) return "linux";
+  // Mobile devices cannot run the desktop builds; default to the most common desktop OS.
+  if (isMobile) return "windows";
+  if (/mac|macintosh|macintel/.test(source)) return "macos";
+  if (/linux|x11/.test(source)) return "linux";
   return "windows";
 }
 
@@ -146,11 +151,7 @@ export function DownloadSection() {
             <ul className="dl-others">
               {platform.others.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel={link.external ? "noreferrer" : undefined}
-                  >
+                  <a href={link.href} target="_blank" rel="noreferrer">
                     <span className="dl-other-label">{link.label}</span>
                     <span className="dl-other-meta">{link.meta}</span>
                   </a>

@@ -7,16 +7,16 @@
 
 ## 技术栈
 
-- **Vite+ 1.11**：统一管理开发、构建、格式化、Lint 与类型检查（Vite 8 + Rolldown、Oxlint、Oxfmt）
-- **React 19** + **TypeScript 7**
-- **pnpm 12**（版本由 `package.json` 的 `devEngines` 约束，依赖版本在 `pnpm-workspace.yaml` 的 catalog 中统一）
+- **Vite+ 1.11.1**：统一管理开发、构建、格式化、Lint 与类型检查（Vite 8.4 + Rolldown、Oxlint、Oxfmt）
+- **React 19.3** + **TypeScript 7.1**
+- **Node.js 26 LTS** + **pnpm 12.30**（版本由 `package.json` 的 `devEngines` 约束，依赖版本在 `pnpm-workspace.yaml` 的 catalog 中统一）
 - **lucide-react**：界面图标
 - **Fontsource 自托管字体**：得意黑 Smiley Sans（标题）、Noto Sans SC Variable（正文）、Geist Mono Variable（时间码与等宽信息）
 - 纯 CSS 设计系统，不依赖 UI 组件库
 
 ## 本地运行
 
-需要 Node.js 22+ 与 pnpm 12+。安装依赖后，`vp` 会从本地 `node_modules/.bin` 调用，无需全局安装。
+需要 Node.js 26 LTS 与 pnpm 12.30+。安装依赖后，`vp` 会从本地 `node_modules/.bin` 调用，无需全局安装。
 
 ```bash
 pnpm install
@@ -47,6 +47,7 @@ pnpm exec vp check   # 格式、Lint、类型一起检查；加 --fix 可自动�
 
 ```text
 public/
+  CNAME                       GitHub Pages 自定义域名
   favicon.svg                 Shotcut 官方标识
   images/
     shotcut-main.webp         首屏界面截图（来自 Shotcut 官方）
@@ -54,6 +55,7 @@ public/
 src/
   App.tsx                     页面组装、工作台步骤与时间线联动
   data/site.ts                版本、下载链接、步骤、规格、问答等全部内容数据
+  lib/asset.ts                相对资源路径（兼容域名根路径与子路径）
   lib/hooks.ts                入场显示、滚动进度、当前章节
   components/
     Nav.tsx                   吸顶导航与移动端菜单
@@ -92,7 +94,7 @@ src/
 
 站点通过 GitHub Pages 自动部署，推送到 `main` 分支即触发 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)：
 
-1. 使用 pnpm 12 与 Node.js 24 安装依赖并执行 `pnpm build`
+1. 使用 pnpm 12.30 与 Node.js 26 LTS 安装依赖并执行 `pnpm build`
 2. 将 `dist/` 作为 Pages 产物上传并发布到 `github-pages` 环境
 3. `public/CNAME` 固定自定义域名为 `shotcut.ndjp.net`；DNS 使用指向 GitHub Pages 的 4 条 A 记录（`185.199.108.153`、`185.199.109.153`、`185.199.110.153`、`185.199.111.153`）
 

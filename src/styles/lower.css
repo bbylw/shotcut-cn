@@ -1,0 +1,489 @@
+/* ==========================================================================
+   格式与规格
+   ========================================================================== */
+
+.formats {
+  overflow: hidden;
+  padding-bottom: clamp(84px, 9vw, 130px);
+}
+
+.marquee-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  padding-block: 8px;
+  overflow: hidden;
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 38s linear infinite;
+}
+
+.marquee-track--right {
+  animation-name: marquee-right;
+  animation-duration: 42s;
+}
+
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(16px, 2.2vw, 32px);
+  padding-right: clamp(16px, 2.2vw, 32px);
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8.6vw, 124px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+}
+
+.marquee-item i {
+  flex-shrink: 0;
+  width: clamp(12px, 1.4vw, 20px);
+  height: clamp(12px, 1.4vw, 20px);
+  border-radius: 50%;
+  background: var(--coral);
+}
+
+.marquee--solid .marquee-item {
+  color: var(--ink);
+}
+
+.marquee--outline .marquee-item {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(10, 14, 17, 0.72);
+}
+
+.marquee--outline .marquee-item i {
+  border: 1.5px solid var(--ink);
+  background: var(--lime);
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.spec-table {
+  border-top: 1.5px solid var(--ink);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 106px minmax(0, 0.95fr) minmax(0, 1.15fr);
+  gap: clamp(16px, 3vw, 44px);
+  align-items: baseline;
+  padding: clamp(22px, 2.6vw, 32px) 4px;
+  border-bottom: 1px solid rgba(10, 14, 17, 0.22);
+}
+
+.spec-label {
+  color: rgba(10, 14, 17, 0.55);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.spec-value {
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3.1vw, 44px);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.spec-detail {
+  max-width: 48ch;
+  color: #515b55;
+  font-size: 14.5px;
+  font-weight: 450;
+  line-height: 1.8;
+}
+
+.formats-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.formats-foot p {
+  max-width: 60ch;
+  color: #58625d;
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+
+.formats-foot .btn {
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   下载
+   ========================================================================== */
+
+.download {
+  --focus: var(--ink);
+  position: relative;
+  padding-block: clamp(84px, 9vw, 132px);
+  overflow: hidden;
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.download-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(10, 14, 17, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 14, 17, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(120deg, rgba(0, 0, 0, 0.85), transparent 68%);
+  mask-image: linear-gradient(120deg, rgba(0, 0, 0, 0.85), transparent 68%);
+}
+
+.download::after {
+  content: "";
+  position: absolute;
+  top: -12vw;
+  right: -9vw;
+  width: 42vw;
+  height: 42vw;
+  border: 1.5px solid rgba(10, 14, 17, 0.12);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 60px rgba(10, 14, 17, 0.025),
+    0 0 0 120px rgba(10, 14, 17, 0.02);
+  pointer-events: none;
+}
+
+.download-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 76px);
+}
+
+.download-copy .section-title {
+  margin-bottom: 22px;
+  font-size: clamp(44px, 6vw, 86px);
+}
+
+.download-lead {
+  max-width: 28em;
+  margin-bottom: 26px;
+  color: rgba(10, 14, 17, 0.74);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.download-release {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 28px;
+  color: rgba(10, 14, 17, 0.7);
+  font-size: 13px;
+}
+
+.release-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--white);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.release-badge strong {
+  color: var(--lime);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.download-release a {
+  padding-bottom: 2px;
+  border-bottom: 1.5px solid rgba(10, 14, 17, 0.4);
+  color: var(--ink);
+  font-weight: 600;
+  transition: border-color 0.2s ease;
+}
+
+.download-release a:hover {
+  border-color: var(--ink);
+}
+
+.download-points {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 430px;
+  padding-top: 24px;
+  border-top: 1.5px solid rgba(10, 14, 17, 0.2);
+}
+
+.download-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: rgba(10, 14, 17, 0.78);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.download-points svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--ink);
+}
+
+.download-panel {
+  --focus: var(--lime);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(16px, 2vw, 24px);
+  border-radius: 20px;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow:
+    0 40px 80px -40px rgba(10, 14, 17, 0.78),
+    0 0 0 1px rgba(10, 14, 17, 0.2);
+}
+
+.download-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 70% at 100% 0%, rgba(43, 182, 201, 0.18), transparent 60%);
+  pointer-events: none;
+}
+
+.dl-tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 22px;
+  padding: 5px;
+  border-radius: 11px;
+  background: rgba(244, 247, 240, 0.06);
+}
+
+.dl-tab {
+  --focus: var(--lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border-radius: 8px;
+  color: rgba(244, 247, 240, 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.dl-tab:hover {
+  background: rgba(244, 247, 240, 0.05);
+  color: var(--white);
+}
+
+.dl-tab.is-active {
+  background: var(--lime);
+  color: var(--ink);
+  box-shadow: 0 8px 20px -12px rgba(201, 242, 91, 0.5);
+}
+
+.dl-body {
+  position: relative;
+  padding: 0 clamp(4px, 1vw, 10px) 4px;
+  animation: panel-in 0.4s var(--ease-out);
+}
+
+.dl-req {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-height: 42px;
+  margin-bottom: 18px;
+  color: rgba(244, 247, 240, 0.6);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+
+.dl-req-dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.dl-primary {
+  justify-content: flex-start;
+  gap: 14px;
+  width: 100%;
+  height: 72px;
+  padding: 0 20px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.dl-primary-icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(10, 14, 17, 0.1);
+}
+
+.dl-primary-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dl-primary-text strong {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.dl-primary-text small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  opacity: 0.68;
+}
+
+.dl-primary > svg:last-child {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.dl-others {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.dl-others a {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-height: 78px;
+  padding: 13px 13px 12px;
+  border: 1px solid rgba(244, 247, 240, 0.11);
+  border-radius: 10px;
+  background: rgba(244, 247, 240, 0.025);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    transform 0.25s var(--ease-out);
+}
+
+.dl-others a:hover {
+  border-color: rgba(201, 242, 91, 0.45);
+  background: rgba(244, 247, 240, 0.055);
+  transform: translateY(-2px);
+}
+
+.dl-other-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.dl-other-label svg {
+  flex-shrink: 0;
+  color: rgba(244, 247, 240, 0.4);
+}
+
+.dl-other-meta {
+  color: rgba(244, 247, 240, 0.48);
+  font-size: 11.5px;
+  line-height: 1.5;
+}
+
+.dl-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin-top: 18px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(244, 247, 240, 0.09);
+  color: rgba(244, 247, 240, 0.42);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.dl-foot a {
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgba(244, 247, 240, 0.22);
+  color: rgba(244, 247, 240, 0.72);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.dl-foot a:hover {
+  border-color: var(--lime);
+  color: var(--lime);
+}

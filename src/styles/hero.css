@@ -133,7 +133,6 @@
 .release-link {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   margin-left: 3px;
   padding-left: 12px;
   border-left: 1px solid rgba(244, 247, 240, 0.16);

@@ -773,10 +773,6 @@
     font-size: 10px;
   }
 
-  .dl-primary > svg:last-child {
-    display: none;
-  }
-
   .dl-others a {
     flex-direction: column;
     align-items: flex-start;

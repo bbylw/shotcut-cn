@@ -127,9 +127,6 @@ export function Nav() {
             >
               <span className="mobile-nav-index">{String(index + 1).padStart(2, "0")}</span>
               {link.label}
-              <span className="mobile-nav-arrow" aria-hidden="true">
-                ↗
-              </span>
             </a>
           ))}
         </nav>
@@ -143,7 +140,7 @@ export function Nav() {
               <GitHubIcon size={16} /> GitHub 源码
             </a>
             <a href={SITE.features} target="_blank" rel="noreferrer">
-              完整功能列表 ↗
+              完整功能列表
             </a>
           </div>
         </div>

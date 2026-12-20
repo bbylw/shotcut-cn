@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { SITE } from "../data/site";
-import { ArrowUpRightIcon } from "./icons";
 import { ScrubTimeline } from "./ScrubTimeline";
 
 const FILTER_TAGS = ["三向色轮", "3D LUT", "色度键", "遮罩", "运动跟踪", "故障", "老胶片", "锐化"];
@@ -39,7 +38,6 @@ export function Features() {
             </p>
             <a className="text-link" href={SITE.features} target="_blank" rel="noreferrer">
               查看完整功能列表
-              <ArrowUpRightIcon />
             </a>
           </div>
         </header>

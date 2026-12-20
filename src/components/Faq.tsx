@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { FAQS, SITE } from "../data/site";
-import { ArrowUpRightIcon } from "./icons";
 
 export function Faq() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -28,11 +27,9 @@ export function Faq() {
             <div className="faq-help-links">
               <a href={`${SITE.repo}/issues`} target="_blank" rel="noreferrer">
                 在 GitHub 提问
-                <ArrowUpRightIcon />
               </a>
               <a href={SITE.forum} target="_blank" rel="noreferrer">
                 前往官方论坛
-                <ArrowUpRightIcon />
               </a>
             </div>
           </div>

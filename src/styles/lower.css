@@ -406,11 +406,6 @@
   opacity: 0.68;
 }
 
-.dl-primary > svg:last-child {
-  flex-shrink: 0;
-  margin-left: auto;
-}
-
 .dl-others {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -442,17 +437,11 @@
 .dl-other-label {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  justify-content: flex-start;
   color: var(--white);
   font-size: 13px;
   font-weight: 600;
   line-height: 1.45;
-}
-
-.dl-other-label svg {
-  flex-shrink: 0;
-  color: rgba(244, 247, 240, 0.4);
 }
 
 .dl-other-meta {

@@ -428,7 +428,7 @@ main {
 
 .mobile-nav a {
   display: grid;
-  grid-template-columns: 40px 1fr auto;
+  grid-template-columns: 40px 1fr;
   align-items: center;
   padding: 16px 0;
   border-bottom: 1px solid rgba(244, 247, 240, 0.1);
@@ -449,17 +449,6 @@ main {
   font-family: var(--font-mono);
   font-size: 12px;
   font-style: normal;
-}
-
-.mobile-nav-arrow {
-  color: rgba(244, 247, 240, 0.4);
-  font-family: var(--font-body);
-  font-size: 22px;
-  font-style: normal;
-}
-
-.mobile-nav a.is-active .mobile-nav-arrow {
-  color: var(--lime);
 }
 
 .mobile-menu-foot {
@@ -585,19 +574,15 @@ main {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   padding-bottom: 4px;
   border-bottom: 1.5px solid rgba(10, 14, 17, 0.35);
   color: var(--ink);
   font-size: 14.5px;
   font-weight: 600;
-  transition:
-    border-color 0.2s ease,
-    gap 0.25s var(--ease-out);
+  transition: border-color 0.2s ease;
 }
 
 .text-link:hover {
-  gap: 11px;
   border-color: var(--ink);
 }
 

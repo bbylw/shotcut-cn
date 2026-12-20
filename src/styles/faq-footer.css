@@ -53,7 +53,6 @@
 .faq-help-links a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   padding-bottom: 3px;
   border-bottom: 1px solid rgba(244, 247, 240, 0.25);
   color: var(--white);
@@ -292,7 +291,6 @@
 
 .footer-top-link {
   display: inline-flex;
-  gap: 6px;
   margin-left: auto;
   color: rgba(244, 247, 240, 0.72);
   white-space: nowrap;

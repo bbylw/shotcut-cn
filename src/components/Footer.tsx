@@ -104,7 +104,7 @@ export function Footer() {
           </p>
           <p>界面截图来自 Shotcut 官方项目。Shotcut 采用 GPLv3 开源许可。</p>
           <a className="footer-top-link" href="#top">
-            回到顶部 <span aria-hidden="true">↑</span>
+            回到顶部
           </a>
         </div>
       </div>

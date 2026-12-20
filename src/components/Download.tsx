@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { Apple, Download, KeyRound, MonitorSmartphone, ShieldCheck, Terminal } from "lucide-react";
 import { PLATFORMS, SITE, releaseFile, type PlatformId } from "../data/site";
-import { ArrowUpRightIcon, WindowsIcon } from "./icons";
+import { WindowsIcon } from "./icons";
 
 function detectPlatform(): PlatformId {
   if (typeof navigator === "undefined") return "windows";
@@ -71,7 +71,7 @@ export function DownloadSection() {
             </span>
             <span>2026 年 11 月 16 日发布</span>
             <a href={SITE.releaseNotes} target="_blank" rel="noreferrer">
-              更新说明 <span aria-hidden="true">↗</span>
+              更新说明
             </a>
           </div>
 
@@ -141,7 +141,6 @@ export function DownloadSection() {
                 <strong>{platform.primary.label}</strong>
                 <small>{platform.primary.meta}</small>
               </span>
-              <ArrowUpRightIcon size={20} />
             </a>
 
             <ul className="dl-others">
@@ -152,10 +151,7 @@ export function DownloadSection() {
                     target="_blank"
                     rel={link.external ? "noreferrer" : undefined}
                   >
-                    <span className="dl-other-label">
-                      {link.label}
-                      <ArrowUpRightIcon size={14} />
-                    </span>
+                    <span className="dl-other-label">{link.label}</span>
                     <span className="dl-other-meta">{link.meta}</span>
                   </a>
                 </li>

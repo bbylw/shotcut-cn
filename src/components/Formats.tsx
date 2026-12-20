@@ -1,6 +1,5 @@
 import type { CSSProperties } from "react";
 import { MARQUEE_ROWS, SITE, SPEC_ROWS } from "../data/site";
-import { ArrowUpRightIcon } from "./icons";
 
 const delayStyle = (order: number) => ({ "--reveal-delay": `${order * 55}ms` }) as CSSProperties;
 
@@ -30,7 +29,6 @@ export function Formats() {
             </p>
             <a className="text-link" href={SITE.features} target="_blank" rel="noreferrer">
               了解 FFmpeg 与 MLT 引擎
-              <ArrowUpRightIcon />
             </a>
           </div>
         </header>
@@ -76,7 +74,6 @@ export function Formats() {
           </p>
           <a className="btn btn-ink" href={SITE.features} target="_blank" rel="noreferrer">
             查看全部功能
-            <ArrowUpRightIcon />
           </a>
         </div>
       </div>

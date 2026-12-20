@@ -35,9 +35,7 @@ export function Hero({ activeClip, onClipSelect }: HeroProps) {
           >
             <span className="release-dot" aria-hidden="true" />
             <span className="release-version">v{SITE.version} 已发布</span>
-            <span className="release-link">
-              查看更新 <span aria-hidden="true">↗</span>
-            </span>
+            <span className="release-link">查看更新</span>
           </a>
 
           <h1 id="hero-title" className="hero-title hero-enter" style={enterStyle(1)}>
